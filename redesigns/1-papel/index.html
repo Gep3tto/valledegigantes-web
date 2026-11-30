@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Propuesta 1 · Papel | AFER Greens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root {
+    --teal-dark: #042E28; --teal-deep: #07433A; --teal: #0D6558;
+    --sage: #688F6A; --sage-mist: #A8C4A9; --sage-pale: #E8F0E8;
+    --amber: #F7931E; --amber-light: #FBBD6E;
+    --white: #FDFCFA; --pearl: #EDEAE3; --fog: #D5D0C6; --slate: #6B6560; --ink: #1D1B18;
+    --display: 'Fraunces', Georgia, serif;
+    --body: 'Instrument Sans', -apple-system, 'Segoe UI', sans-serif;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --gutter: clamp(20px, 5vw, 64px);
+    --section: clamp(80px, 11vw, 148px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--white); color: var(--teal-dark); font-family: var(--body); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3, p, dl, dd, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 2px; }
+.wrap { max-width: 1280px; margin-inline: auto; padding-inline: var(--gutter); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Type */
+h1, h2 { font-family: var(--display); font-weight: 300; letter-spacing: -0.028em; text-wrap: balance; }
+h1 { font-size: clamp(2.9rem, 7.4vw, 6.6rem); line-height: 0.96; }
+h2 { font-size: clamp(2.1rem, 4.6vw, 3.9rem); line-height: 1.02; }
+h1 em, h2 em { font-style: italic; font-weight: 300; }
+h3 { font-family: var(--display); font-weight: 400; font-size: 1.6rem; line-height: 1.12; letter-spacing: -0.015em; }
+.lede { color: var(--slate); max-width: 46ch; text-wrap: pretty; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Buttons and links */
+.btn { display: inline-flex; align-items: center; gap: 10px; background: var(--amber); color: var(--ink); font-weight: 600; font-size: 0.98rem; text-decoration: none; padding: 15px 28px; border-radius: 100px; border: 0; cursor: pointer; font-family: inherit; transition: background 0.2s, transform 0.2s var(--ease); }
+.btn:hover { background: var(--amber-light); }
+.btn:active { transform: scale(0.97); }
+.link { font-weight: 500; text-decoration: underline; text-decoration-color: var(--fog); text-underline-offset: 5px; text-decoration-thickness: 1px; transition: text-decoration-color 0.2s; }
+.link:hover { text-decoration-color: var(--teal-dark); }
+
+/* Header */
+.top { position: sticky; top: 0; z-index: 10; background: var(--white); border-bottom: 1px solid var(--pearl); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.top img { height: 44px; width: auto; filter: brightness(0) saturate(100%) invert(13%) sepia(30%) saturate(1500%) hue-rotate(128deg); }
+.top nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 40px); font-size: 0.95rem; font-weight: 500; }
+.top nav a { text-decoration: none; }
+.top nav a:not(.cta):hover { color: var(--teal); }
+.top .cta { border: 1px solid var(--teal-dark); border-radius: 100px; padding: 9px 20px; transition: background 0.2s, color 0.2s; }
+.top .cta:hover { background: var(--teal-dark); color: var(--white); }
+
+/* Hero */
+.hero { padding-top: clamp(40px, 6vw, 84px); }
+.hero-head { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(28px, 5vw, 80px); align-items: end; }
+.hero-side p { color: var(--slate); max-width: 40ch; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 26px; }
+.hero-photo { margin-top: clamp(32px, 5vw, 64px); height: min(44vh, 520px); min-height: 280px; border-radius: 6px; overflow: hidden; }
+.hero-photo img, .ph img { width: 100%; height: 100%; object-fit: cover; }
+.certline { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--pearl); font-size: 0.92rem; }
+.certline > * { padding: 18px 0; }
+.certline span { color: var(--slate); }
+.certline a { text-decoration: none; font-weight: 500; }
+.certline a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.certline b { font-weight: 600; }
+
+/* Sections */
+section { padding-block: var(--section) 0; }
+.head { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(20px, 5vw, 80px); align-items: end; margin-bottom: clamp(36px, 5vw, 72px); }
+
+/* Products */
+.products { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 2.2vw, 32px); }
+.product { text-decoration: none; display: block; }
+.product:nth-child(even) { margin-top: 72px; }
+.ph { overflow: hidden; border-radius: 4px; background: var(--sage-pale); }
+.product .ph { aspect-ratio: 4 / 5; margin-bottom: 18px; }
+.product .ph img { transition: transform 0.6s var(--ease); }
+.product:hover .ph img { transform: scale(1.04); }
+.product p { color: var(--slate); font-size: 0.92rem; line-height: 1.5; margin-top: 8px; }
+.product .more { display: inline-block; margin-top: 12px; font-size: 0.92rem; font-weight: 600; }
+.product .more i { display: inline-block; font-style: normal; transition: transform 0.25s var(--ease); }
+.product:hover .more i { transform: translateX(4px); }
+
+/* Calendar */
+.cal { border-top: 1px solid var(--teal-dark); }
+.cal-row { display: grid; grid-template-columns: minmax(200px, 1fr) 2.4fr; gap: 12px 40px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--pearl); }
+.cal-row h3 { font-size: 1.35rem; }
+.cal-row small { display: block; font-family: var(--body); font-size: 0.86rem; color: var(--slate); letter-spacing: 0; margin-top: 4px; }
+.months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
+.months span { height: 18px; border-radius: 2px; background: var(--teal-dark); }
+.months.open span { background: none; border: 1px dashed var(--sage); }
+.months.names span { height: auto; background: none; font-size: 0.75rem; font-weight: 500; color: var(--slate); text-align: center; }
+.cal-row.names { padding: 12px 0; }
+
+/* About */
+.about-photo { aspect-ratio: 16 / 7; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 96px); margin-top: clamp(32px, 5vw, 64px); }
+.about-grid p + p { margin-top: 1em; }
+.about-grid p { color: var(--slate); max-width: 56ch; }
+.about-grid strong { color: var(--teal-dark); font-weight: 600; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--pearl); }
+.facts dt { font-size: 0.86rem; color: var(--slate); }
+.facts dd { font-family: var(--display); font-size: 1.5rem; line-height: 1.15; margin-top: 4px; }
+.facts small { display: block; font-family: var(--body); font-size: 0.86rem; color: var(--slate); margin-top: 6px; }
+
+/* Certificates */
+.certs { border-top: 1px solid var(--teal-dark); }
+.cert { display: grid; grid-template-columns: 1.1fr 1.2fr 0.8fr auto; gap: 16px 32px; align-items: baseline; padding: 26px 0; border-bottom: 1px solid var(--pearl); }
+.cert h3 { font-size: clamp(1.6rem, 3vw, 2.3rem); }
+.cert p { color: var(--slate); }
+.cert .num { font-size: 1.1rem; font-weight: 500; }
+.audit { margin-top: 22px; font-size: 0.92rem; color: var(--slate); }
+
+/* FAQ */
+.faq { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(28px, 6vw, 96px); }
+.faq details { border-bottom: 1px solid var(--pearl); }
+.faq details:first-child { border-top: 1px solid var(--teal-dark); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 24px; align-items: baseline; padding: 20px 0; font-weight: 500; font-size: 1.08rem; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; font-size: 1.3rem; font-weight: 400; line-height: 1; color: var(--teal); transition: transform 0.25s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { color: var(--slate); padding-bottom: 22px; max-width: 60ch; }
+
+/* Contact and footer: the page closes on Cantera Deep */
+.close { background: var(--teal-dark); color: var(--white); margin-top: var(--section); padding-block: clamp(72px, 9vw, 128px) 0; }
+.contact { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 7vw, 112px); }
+.contact .lede { color: var(--sage-mist); margin-top: 20px; }
+.ways { margin-top: 40px; border-top: 1px solid rgba(168, 196, 169, 0.25); }
+.ways li { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(168, 196, 169, 0.25); }
+.ways span { color: var(--sage-mist); font-size: 0.92rem; }
+.ways a { text-decoration: none; font-weight: 500; }
+.ways a:hover { color: var(--amber-light); }
+form { display: grid; gap: 22px; }
+label { display: block; font-size: 0.9rem; color: var(--sage-mist); margin-bottom: 4px; }
+input, select, textarea { width: 100%; background: none; border: 0; border-bottom: 1px solid rgba(168, 196, 169, 0.45); color: var(--white); font: inherit; padding: 9px 0 11px; border-radius: 0; transition: border-color 0.2s; }
+input::placeholder, textarea::placeholder { color: rgba(168, 196, 169, 0.55); }
+input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: var(--amber); box-shadow: 0 1px 0 var(--amber); }
+select option { background: var(--teal-deep); }
+textarea { min-height: 84px; resize: vertical; }
+.form-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.form-foot p { font-size: 0.86rem; color: var(--sage-mist); max-width: 34ch; }
+footer { margin-top: clamp(72px, 9vw, 128px); border-top: 1px solid rgba(168, 196, 169, 0.25); padding-block: 28px 36px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-size: 0.88rem; color: var(--sage-mist); }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--white); }
+
+/* Motion. Nothing waits on scroll to become visible.
+   1. One short entrance when the page opens.
+   2. Photos settle as they cross the viewport, tied to scroll position: scroll fast and they move fast. */
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+    .hero-head > * { animation: rise 0.6s var(--ease) backwards; }
+    .hero-head > :nth-child(2) { animation-delay: 0.08s; }
+    .hero-photo { animation: rise 0.7s var(--ease) 0.14s backwards; }
+    @supports (animation-timeline: view()) {
+        @keyframes settle { from { transform: scale(1.1); } to { transform: scale(1); } }
+        .about-photo img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; }
+    }
+}
+
+@media (max-width: 860px) {
+    .top nav a:not(.cta) { display: none; }
+    .hero-head, .head, .about-grid, .faq, .contact { grid-template-columns: 1fr; }
+    .hero-photo { height: 46vh; }
+    .certline { grid-template-columns: 1fr 1fr; }
+    .certline > * { padding: 12px 0; }
+    .certline > :nth-child(-n+2) { border-bottom: 1px solid var(--pearl); }
+    .products { grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--teal-dark); }
+    .product, .product:nth-child(even) { margin: 0; display: grid; grid-template-columns: 104px 1fr; gap: 18px; align-items: start; padding: 18px 0; border-bottom: 1px solid var(--pearl); }
+    .product .ph { margin: 0; }
+    .product h3 { font-size: 1.35rem; }
+    .cal-row { grid-template-columns: 1fr; }
+    .cal-row.names { display: none; }
+    .about-photo { aspect-ratio: 4 / 3; }
+    .cert { grid-template-columns: 1fr auto; }
+    .cert p { grid-column: 1 / -1; order: 3; margin-top: -10px; }
+    .cert .link { grid-column: 1 / -1; order: 4; justify-self: start; }
+    .ways li { grid-template-columns: 96px 1fr; }
+}
+
+/* Round 2: calendar keeps its month axis and a legend at every width */
+.months.names i { font-style: normal; }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; font-size: 0.88rem; }
+.legend .k { width: 18px; height: 12px; border-radius: 2px; background: var(--teal-dark); }
+.legend .k.open { background: none; border: 1px dashed var(--sage); margin-left: 14px; }
+@media (max-width: 900px) {
+    .cal-row.names { display: grid; padding: 10px 0; }
+    .cal-row.names > span { display: none; }
+    .months.names i { display: none; }
+}
+.legend { color: var(--slate); }
+input::placeholder, textarea::placeholder { color: rgba(168, 196, 169, 0.8); }
+@media (max-width: 860px) {
+    .facts { grid-template-columns: 1fr; gap: 18px; }
+    .product, .product:nth-child(even) { grid-template-columns: 120px 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+    <div class="wrap">
+        <a href="#inicio" aria-label="AFER Greens, inicio"><img src="../img/logo.webp" alt="AFER Greens, Valle de Gigantes" width="1107" height="487"></a>
+        <nav aria-label="Principal">
+            <a href="#productos">Productos</a>
+            <a href="#certificaciones">Certificaciones</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#contacto" class="cta">Cotizar</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+<div class="hero wrap" id="inicio">
+    <div class="hero-head">
+        <h1>Dulzura que nace del <em>desierto</em>.</h1>
+        <div class="hero-side">
+            <p>Melón dulce del desierto, chiltepín, jalapeño y chipotle ahumado con mezquite. Mayoreo, procesadoras y exportación a Estados Unidos.</p>
+            <div class="hero-actions">
+                <a href="#contacto" class="btn">Solicitar cotización</a>
+                <a href="#productos" class="link">Ver productos</a>
+            </div>
+        </div>
+    </div>
+    <div class="hero-photo">
+        <img src="../img/melon-flores-1280.webp" srcset="../img/melon-flores-768.webp 768w, ../img/melon-flores-1280.webp 1280w, ../img/melon-flores-1920.webp 1920w" sizes="(min-width: 1280px) 1152px, 92vw" alt="Campo de melón en flor en el Valle de Gigantes, Chihuahua" width="1920" height="1446" fetchpriority="high">
+    </div>
+    <p class="certline">
+        <span>Primus GFS, verificable</span>
+        <a href="https://secure.azzule.com/PGFSDocuments/PGFS_Certificate_SCS-PGFS-1546_373629_0_SP.pdf" target="_blank" rel="noopener">Campo <b class="num">#373629</b></a>
+        <a href="https://secure.azzule.com/PGFSDocuments/PGFS_Certificate_SCS-PGFS-1546_373630_0_SP.pdf" target="_blank" rel="noopener">Cuadrilla <b class="num">#373630</b></a>
+        <a href="https://secure.azzule.com/PGFSDocuments/PGFS_Certificate_SCS-PGFS-1562_373631_0_SP.pdf" target="_blank" rel="noopener">Empaque <b class="num">#373631</b></a>
+    </p>
+</div>
+
+<section id="productos" class="wrap">
+    <div class="head">
+        <h2>Cuatro cultivos del <em>norte</em>.</h2>
+        <p class="lede">Un valle, cuatro cosechas. Suelo mineral, clima semidesértico y una operación certificada de campo a empaque.</p>
+    </div>
+    <div class="products">
+        <a class="product" href="https://www.afergreens.com/melon/">
+            <div class="ph"><img src="../img/melon-960.webp" srcset="../img/melon-480.webp 480w, ../img/melon-960.webp 960w" sizes="(min-width: 861px) 22vw, 104px" alt="" width="960" height="1440" loading="lazy"></div>
+            <div><h3>Melón dulce del desierto</h3><p>2–3 kg por pieza · calibres 9's y 9j's · granel</p><span class="more">Ficha técnica <i>→</i></span></div>
+        </a>
+        <a class="product" href="https://www.afergreens.com/chiltepin/">
+            <div class="ph"><img src="../img/chiltepin-960.webp" srcset="../img/chiltepin-480.webp 480w, ../img/chiltepin-960.webp 960w" sizes="(min-width: 861px) 22vw, 104px" alt="" width="960" height="1440" loading="lazy"></div>
+            <div><h3>Chiltepín</h3><p>50,000–100,000 SHU · seco y fresco · 100 g, 1 kg, 10 kg</p><span class="more">Ficha técnica <i>→</i></span></div>
+        </a>
+        <a class="product" href="https://www.afergreens.com/jalapeno/">
+            <div class="ph"><img src="../img/jalapeno-960.webp" srcset="../img/jalapeno-480.webp 480w, ../img/jalapeno-960.webp 960w" sizes="(min-width: 861px) 22vw, 104px" alt="" width="960" height="1440" loading="lazy"></div>
+            <div><h3>Jalapeño</h3><p>2,500–8,000 SHU · fresco · caja 17 kg (1 1/9 bushel), arpilla 30 kg</p><span class="more">Ficha técnica <i>→</i></span></div>
+        </a>
+        <a class="product" href="https://www.afergreens.com/chipotle/">
+            <div class="ph"><img src="../img/chipotle-960.webp" srcset="../img/chipotle-480.webp 480w, ../img/chipotle-960.webp 960w" sizes="(min-width: 861px) 22vw, 104px" alt="" width="960" height="1440" loading="lazy"></div>
+            <div><h3>Chipotle</h3><p>Jalapeño ahumado con mezquite · 8,000–25,000 SHU · arpilla 30 kg</p><span class="more">Ficha técnica <i>→</i></span></div>
+        </a>
+    </div>
+</section>
+
+<section id="calendario" class="wrap">
+    <div class="head">
+        <h2>Calendario de <em>cosecha</em>.</h2>
+        <p class="lede">Melón y jalapeño son cultivos de temporada. Chiltepín seco y chipotle se surten todo el año sujeto a inventario.</p>
+    </div>
+    <div class="cal">
+        <div class="cal-row names" aria-hidden="true"><span></span><div class="months names"><span>E<i>ne</i></span><span>F<i>eb</i></span><span>M<i>ar</i></span><span>A<i>br</i></span><span>M<i>ay</i></span><span>J<i>un</i></span><span>J<i>ul</i></span><span>A<i>go</i></span><span>S<i>ep</i></span><span>O<i>ct</i></span><span>N<i>ov</i></span><span>D<i>ic</i></span></div></div>
+        <div class="cal-row"><h3>Chiltepín seco<small>Todo el año, sujeto a inventario</small></h3><div class="months" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+        <div class="cal-row"><h3>Chipotle<small>Todo el año, sujeto a inventario</small></h3><div class="months" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+        <div class="cal-row"><h3>Melón dulce del desierto<small>De temporada. Ventana por confirmar con el productor</small></h3><div class="months open" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+        <div class="cal-row"><h3>Jalapeño fresco<small>De temporada. Ventana por confirmar con el productor</small></h3><div class="months open" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+        <p class="legend"><span class="k"></span>Disponible<span class="k open"></span>Ventana por confirmar</p>
+    </div>
+</section>
+
+<section id="nosotros" class="wrap">
+    <div class="ph about-photo">
+        <img src="../img/rancho-1280.webp" srcset="../img/rancho-768.webp 768w, ../img/rancho-1280.webp 1280w, ../img/rancho-1920.webp 1920w" sizes="(min-width: 1280px) 1152px, 92vw" alt="Tormenta de verano sobre el campo de chile, Valle de Gigantes, Chihuahua" width="1920" height="1440" loading="lazy">
+    </div>
+    <div class="about-grid">
+        <h2>Un valle, una <em>operación</em>.</h2>
+        <div>
+            <p>AFER Greens cultiva, cosecha y empaca en el <strong>Valle de Gigantes</strong>, en el municipio de Saucillo, Chihuahua. Suelo mineral, clima semidesértico y agua de pozo: las condiciones que dan un melón de pulpa firme y un chile de picor limpio.</p>
+            <p>La operación está certificada Primus GFS en sus tres eslabones: campo, cuadrilla de cosecha y centro de empaque. El chipotle se ahúma en el rancho con leña de mezquite, a partir de jalapeño rojo de la propia cosecha.</p>
+            <dl class="facts">
+                <div><dt>Certificación</dt><dd>3× Primus GFS<small>Campo · Cuadrilla · Empaque</small></dd></div>
+                <div><dt>Ubicación</dt><dd>Saucillo, Chihuahua<small class="num">28.00° N · 105.08° O</small></dd></div>
+            </dl>
+        </div>
+    </div>
+</section>
+
+<section id="certificaciones" class="wrap">
+    <div class="head">
+        <h2>Inocuidad <em>verificable</em>.</h2>
+        <p class="lede">Certificación Primus GFS en los tres eslabones críticos de la cadena. Cada certificado es público.</p>
+    </div>
+    <div class="certs">
+        <div class="cert"><h3>Campo</h3><p>Campo de cultivo</p><span class="num">#373629</span><a class="link" href="https://secure.azzule.com/PGFSDocuments/PGFS_Certificate_SCS-PGFS-1546_373629_0_SP.pdf" target="_blank" rel="noopener">Ver PDF ↗<span class="vh"> certificado de campo, abre en ventana nueva</span></a></div>
+        <div class="cert"><h3>Cuadrilla</h3><p>Operación de cosecha</p><span class="num">#373630</span><a class="link" href="https://secure.azzule.com/PGFSDocuments/PGFS_Certificate_SCS-PGFS-1546_373630_0_SP.pdf" target="_blank" rel="noopener">Ver PDF ↗<span class="vh"> certificado de cuadrilla, abre en ventana nueva</span></a></div>
+        <div class="cert"><h3>Empaque</h3><p>Centro de empaque</p><span class="num">#373631</span><a class="link" href="https://secure.azzule.com/PGFSDocuments/PGFS_Certificate_SCS-PGFS-1562_373631_0_SP.pdf" target="_blank" rel="noopener">Ver PDF ↗<span class="vh"> certificado de empaque, abre en ventana nueva</span></a></div>
+    </div>
+    <p class="audit">Auditado anualmente por SCS Global Services · Estándar Primus GFS</p>
+</section>
+
+<section id="faq" class="wrap">
+    <div class="faq">
+        <div>
+            <h2>Lo que un comprador <em>pregunta</em>.</h2>
+            <p class="lede" style="margin-top:20px">Respuestas directas. Lo que dependa del lote o del destino se confirma en la cotización.</p>
+        </div>
+        <div>
+            <details><summary>¿Qué tan dulce es el melón?</summary><p>Es un melón cantaloupe de pulpa naranja y firme, variedad Gran Torino F1, cultivado en suelo mineral y clima semidesértico del Valle de Gigantes. El rango de grados Brix por lote se publica en la ficha técnica y se confirma en cada cotización.</p></details>
+            <details><summary>¿En qué meses hay melón y jalapeño frescos?</summary><p>El melón y el jalapeño son cultivos de temporada; el <a class="link" href="#calendario">calendario de disponibilidad</a> por producto está en esta página. El chiltepín seco y el chipotle se surten todo el año sujeto a inventario.</p></details>
+            <details><summary>¿Cuál es el pedido mínimo?</summary><p>El pedido mínimo depende del producto y la presentación. Indique volumen y destino en la <a class="link" href="#contacto">solicitud de cotización</a> y respondemos con mínimo, empaque por tarima y condiciones.</p></details>
+            <details><summary>¿Exportan a Estados Unidos y bajo qué Incoterms?</summary><p>Sí. Surtimos mercado nacional y exportación a Estados Unidos. Los Incoterms disponibles se confirman en la cotización según producto, volumen y punto de entrega.</p></details>
+            <details><summary>¿Cómo verifico la certificación Primus GFS?</summary><p>Los tres certificados Primus GFS (campo #373629, cuadrilla de cosecha #373630 y empaque #373631) son públicos y se pueden descargar en PDF desde el portal de Azzule. Los enlaces están en la sección <a class="link" href="#certificaciones">Certificaciones</a>. Auditados por SCS Global Services.</p></details>
+            <details><summary>¿Qué es el chiltepín y qué tan picante es?</summary><p>El chiltepín es un chile silvestre de 5 a 8 mm de diámetro, originario del norte de México. El nuestro se cultiva en el Valle de Gigantes y mide entre 50,000 y 100,000 unidades Scoville (SHU), con picor intenso y final limpio.</p></details>
+            <details><summary>¿Cómo se ahúma el chipotle?</summary><p>Se parte de jalapeño rojo maduro de nuestra propia cosecha y se ahúma lentamente con leña de mezquite hasta su deshidratación completa. El resultado es un chile de color caoba, 8,000 a 25,000 SHU, sin refrigeración necesaria.</p></details>
+            <details><summary>¿Dónde están ubicados?</summary><p>Rancho Valle de Gigantes, La Cruz, Municipio de Saucillo, Chihuahua, CP 33676, México.</p></details>
+        </div>
+    </div>
+</section>
+</main>
+
+<div class="close" id="contacto">
+    <div class="wrap">
+        <div class="contact">
+            <div>
+                <h2>Hablemos de <em>volumen</em>.</h2>
+                <p class="lede">Surtimos centrales de abasto, procesadoras y empacadoras en México, y exportación a Estados Unidos. Indique producto, volumen y destino.</p>
+                <ul class="ways">
+                    <li><span>WhatsApp</span><a class="num" href="https://wa.me/526141690797" target="_blank" rel="noopener">+52 (614) 169-0797</a></li>
+                    <li><span>Ventas y pedidos</span><a class="num" href="tel:+526141690797">+52 (614) 169-0797</a></li>
+                    <li><span>Correo</span><a href="mailto:jacobo@afergreens.com">jacobo@afergreens.com</a></li>
+                    <li><span>Ubicación</span><p>Rancho Valle de Gigantes, La Cruz, Municipio de Saucillo, Chihuahua, CP 33676</p></li>
+                </ul>
+            </div>
+            <!-- Propuesta: el formulario no envía. En producción conserva el action de formsubmit del sitio actual. -->
+            <form onsubmit="return false">
+                <div><label for="empresa">Empresa</label><input id="empresa" type="text" placeholder="Ej. Salsas del Norte SA de CV" autocomplete="organization" required></div>
+                <div><label for="email">Correo</label><input id="email" type="email" placeholder="compras@empresa.com" autocomplete="email" required></div>
+                <div><label for="producto">Producto</label><select id="producto"><option>Melón dulce del desierto</option><option>Chiltepín</option><option>Jalapeño</option><option>Chipotle ahumado con mezquite</option><option>Varios productos</option></select></div>
+                <div><label for="volumen">Volumen estimado (opcional)</label><input id="volumen" type="text" placeholder="Ej. 2 tarimas por semana"></div>
+                <div><label for="mensaje">Mensaje (opcional)</label><textarea id="mensaje" placeholder="Destino, presentación, fechas o cualquier detalle útil."></textarea></div>
+                <div class="form-foot">
+                    <p>Sus datos se usan solo para responder esta solicitud.</p>
+                    <button class="btn" type="submit">Solicitar cotización</button>
+                </div>
+            </form>
+        </div>
+        <footer>
+            <span>© 2026 AFER Greens S. de R.L. de C.V.</span>
+            <span>Valle de Gigantes · Chihuahua, México</span>
+            <a href="https://www.afergreens.com/aviso-de-privacidad.html">Aviso de privacidad</a>
+        </footer>
+    </div>
+</div>
+
+</body>
+</html>
