@@ -1,0 +1,233 @@
+/* ============================================================
+   HERO — crop switcher (chiltepín · jalapeño · chipotle · melón)
+   Loads after cinema.css; only touches .hero-crops.
+   ============================================================ */
+
+.hero-crops {
+    /* Default crop: chiltepín. hero-crops.js tweens these per crop. */
+    --bg-inner: #9A4A2C;
+    --bg-mid:   #3A1A10;
+    --bg-outer: #140C0A;
+    --float: 20px;
+
+    align-items: stretch;
+    background:
+        radial-gradient(circle at 68% 42%, var(--bg-inner) 0%, var(--bg-mid) 44%, var(--bg-outer) 100%);
+    isolation: isolate;
+}
+/* Fade the bottom edge into the coal page below the hero */
+.hero-crops::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 22%;
+    background: linear-gradient(to top, var(--coal) 0%, rgba(20, 17, 16, 0) 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ---------- Stage: centre product + floating pieces ---------- */
+.hc-stage {
+    position: absolute;
+    top: var(--header-h);
+    bottom: 180px;
+    left: 38%;
+    right: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+.hc-layer {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+}
+.hc-leaves { z-index: 0; }
+.hc-back   { z-index: 1; }
+.hc-center { z-index: 2; }
+.hc-front  { z-index: 4; }
+
+.hc-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.hc-float {
+    /* One box for every crop: wide and tall cut-outs both fit inside it */
+    width: min(42vw, 64vh);
+    height: min(88%, 64vh);
+    display: flex;
+    justify-content: center;
+    filter: drop-shadow(0 28px 40px rgba(20, 17, 16, 0.55));
+}
+html.js .hc-float {
+    opacity: 0;
+    animation: hcIn 1.2s var(--ease-out) 0.25s forwards, hcFloat 6s ease-in-out 1.45s infinite;
+}
+@keyframes hcIn { to { opacity: 1; } }
+@keyframes hcFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(calc(var(--float) * -1)); }
+}
+.hc-product {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    will-change: transform, filter;
+}
+
+/* Floating pieces: the wrapper is moved by the switch, the img drifts idle */
+.hc-piece {
+    position: absolute;
+    width: var(--s, 90px);
+    height: var(--s, 90px); /* square box: tall and wide pieces fit inside it */
+    transform: translate(-50%, -50%);
+}
+.hc-piece img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 18px rgba(20, 17, 16, 0.45));
+    will-change: transform;
+}
+.hc-back .hc-piece img   { opacity: 0.85; filter: blur(0.6px) drop-shadow(0 8px 12px rgba(20, 17, 16, 0.4)); }
+.hc-leaves .hc-piece img { opacity: 0.7; filter: blur(1.2px); }
+html.js .hc-layer { opacity: 0; animation: hcIn 1.4s var(--ease-out) 0.6s forwards; }
+
+/* ---------- Content: copy left, cards right ---------- */
+.hc-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "copy  cards"
+        "cert  cert";
+    align-items: end;
+    gap: 0 40px;
+    align-self: flex-end;
+}
+.hc-copy  { grid-area: copy; max-width: 720px; }
+.hc-cards { grid-area: cards; }
+.hc-content .hero-certline { grid-area: cert; margin-top: 36px; }
+/* Keep "Primus GFS Nº" with its three numbers; the issuer wraps as one unit */
+.hc-cert-nums { white-space: nowrap; }
+.hc-cert-nums .dot { margin-right: 6px; }
+
+.hero-crops h1 {
+    font-size: clamp(2.4rem, 4.4vw, 4.6rem);
+    max-width: none;
+    margin-bottom: 24px;
+}
+.hero-crops .hero-sub {
+    text-wrap: pretty; /* no one-word last lines */
+    min-height: calc(1.7em * 3);
+    margin-bottom: 30px;
+}
+.hero-crops .hero-actions { margin-bottom: 0; }
+
+/* ---------- Crop cards ---------- */
+.hc-cards {
+    display: flex;
+    gap: 10px;
+    padding-top: 44px; /* room for the images that sit above each card */
+}
+.hc-card {
+    position: relative;
+    width: 108px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 0 8px 12px;
+    background: rgba(242, 237, 228, 0.06);
+    border: 1px solid rgba(242, 237, 228, 0.18);
+    border-radius: 6px;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: var(--bone);
+    font-family: var(--ff-display);
+    font-variation-settings: "wdth" 100;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 200ms var(--ease-out), border-color 200ms var(--ease-out),
+                transform 140ms var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
+}
+.hc-card img {
+    width: 78%;
+    height: 72px;
+    object-fit: contain;
+    margin-top: -40px;
+    filter: drop-shadow(0 10px 14px rgba(20, 17, 16, 0.5));
+    transition: transform 320ms var(--ease-out);
+    pointer-events: none;
+}
+.hc-card:active { transform: scale(0.97); }
+.hc-card.is-active {
+    border-color: var(--red-text);
+    background: rgba(242, 237, 228, 0.1);
+}
+@media (hover: hover) {
+    .hc-card:hover { background: rgba(242, 237, 228, 0.12); border-color: rgba(242, 237, 228, 0.45); }
+    .hc-card.is-active:hover { border-color: var(--red-text); }
+    .hc-card:hover img { transform: translateY(-6px) rotate(-6deg); }
+}
+html.js .hc-cards { opacity: 0; transform: translateY(14px); animation: fadeUp 650ms var(--ease-out) 580ms forwards; }
+
+/* ---------- Tablet / phone ---------- */
+@media (max-width: 960px) {
+    .hc-stage { left: 30%; bottom: 300px; }
+}
+
+@media (max-width: 760px) {
+    .hero-crops {
+        --float: 10px;
+        background:
+            radial-gradient(circle at 50% 30%, var(--bg-inner) 0%, var(--bg-mid) 42%, var(--bg-outer) 92%);
+    }
+    .hc-stage {
+        top: var(--header-h);
+        bottom: auto;
+        left: 0;
+        height: 33svh; /* hero-crops.js resizes this to end where the headline starts */
+    }
+    .hc-center { align-items: flex-end; padding-bottom: 6px; }
+    .hc-product { object-position: center bottom; } /* wide crops sit on the headline, not mid-box */
+    .hc-float { width: min(68vw, 34svh); height: min(92%, 34svh); }
+    .hc-content {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "copy" "cards" "cert";
+        padding-top: calc(var(--header-h) + 29svh);
+        padding-bottom: 28px;
+    }
+    .hero-crops h1 { font-size: clamp(1.9rem, 8.6vw, 2.6rem); margin-bottom: 14px; }
+    .hero-crops .hero-sub {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        min-height: calc(1.6em * 3);
+        margin-bottom: 18px;
+    }
+    .hero-crops .hero-actions { flex-wrap: nowrap; gap: 10px; }
+    .hero-crops .hero-actions .btn,
+    .hero-crops .hero-actions .btn-line { padding: 15px 12px; font-size: 0.68rem; letter-spacing: 0.06em; gap: 10px; white-space: nowrap; }
+    /* Fixed split so the buttons don't resize when the crop name changes */
+    .hero-crops .hero-actions .btn { width: auto; flex: 1 1 0; min-width: 0; }
+    .hero-crops .hero-actions .btn-line { width: 112px; flex: 0 0 112px; }
+    .hc-cards { gap: 8px; padding-top: 40px; margin-top: 22px; }
+    .hc-card { flex: 1 1 0; width: auto; min-width: 0; padding: 0 4px 10px; font-size: 0.66rem; letter-spacing: 0.04em; }
+    .hc-card img { height: 56px; margin-top: -34px; }
+    .hc-content .hero-certline { margin-top: 24px; }
+    .hc-content .hero-certline > span:last-child { padding-left: 1.35em; } /* line up under "Primus" */
+}
+
+/* ---------- Reduced motion: no float, no entrance, no drift ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html.js .hc-float,
+    html.js .hc-layer,
+    html.js .hc-cards { animation: none; opacity: 1; transform: none; }
+    .hc-layer { will-change: auto; }
+}

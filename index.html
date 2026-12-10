@@ -40,9 +40,9 @@
     <meta name="twitter:image" content="https://www.afergreens.com/assets/img/og-home.jpg">
 
     <!-- LCP hero image -->
-    <link rel="preload" as="image" href="assets/img/rancho-1280.webp"
-          imagesrcset="assets/img/rancho-768.webp 768w, assets/img/rancho-1280.webp 1280w, assets/img/rancho-1920.webp 1920w"
-          imagesizes="100vw"
+    <link rel="preload" as="image" href="assets/img/hero/chiltepin-hero-600.webp"
+          imagesrcset="assets/img/hero/chiltepin-hero-600.webp 600w, assets/img/hero/chiltepin-hero-1024.webp 1024w"
+          imagesizes="(max-width: 760px) 78vw, 44vw"
           fetchpriority="high">
 
     <!-- Fonts -->
@@ -51,6 +51,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="assets/cinema.css">
+    <link rel="stylesheet" href="assets/hero-crops.css">
 
     <!-- Structured data -->
     <script type="application/ld+json">
@@ -317,30 +318,60 @@
     <main id="contenido">
 
         <!-- ======================== HERO ======================== -->
-        <section class="hero" id="inicio">
-            <div class="hero-bg" aria-hidden="true">
-                <img src="rancho.jpg"
-                     srcset="assets/img/rancho-768.webp 768w, assets/img/rancho-1280.webp 1280w, assets/img/rancho-1920.webp 1920w"
-                     sizes="100vw"
-                     alt=""
-                     width="1986" height="1490" fetchpriority="high" decoding="async">
-            </div>
-            <div class="hero-content">
-                <p class="hero-eyebrow">Valle de Gigantes · Saucillo, Chihuahua</p>
-                <h1>
-                    <span class="h1-line"><span>Chile del desierto.</span></span>
-                    <span class="h1-line"><span>Calidad de <span class="red">exportación.</span></span></span>
-                </h1>
-                <p class="hero-sub">Chiltepín seco, jalapeño, chipotle ahumado con mezquite y melón Gran Torino — cultivados, cosechados y empacados en el Valle de Saucillo, Chihuahua. Mayoreo y exportación a México y Estados Unidos, con los tres eslabones certificados Primus GFS.</p>
-                <div class="hero-actions">
-                    <a href="#cotizar" class="btn">Solicitar cotización <span class="arr" aria-hidden="true">→</span></a>
-                    <a href="#productos" class="btn-line">Ver productos</a>
+        <section class="hero hero-crops" id="inicio" data-crop="chiltepin" aria-label="Productos de Valle de Gigantes">
+            <div class="hc-stage">
+                <div class="hc-layer hc-leaves" aria-hidden="true"></div>
+                <div class="hc-layer hc-back" aria-hidden="true"></div>
+                <div class="hc-center">
+                    <div class="hc-float">
+                        <img class="hc-product"
+                             src="assets/img/hero/chiltepin-hero-600.webp"
+                             srcset="assets/img/hero/chiltepin-hero-600.webp 600w, assets/img/hero/chiltepin-hero-1024.webp 1024w"
+                             sizes="(max-width: 760px) 78vw, 44vw"
+                             alt="Chiltepín de Valle de Gigantes"
+                             width="980" height="813" fetchpriority="high" decoding="async">
+                    </div>
                 </div>
+                <div class="hc-layer hc-front" aria-hidden="true"></div>
+            </div>
+
+            <div class="hero-content hc-content">
+                <div class="hc-copy" aria-live="polite">
+                    <h1>
+                        <span class="h1-line"><span data-field="line1">Chiltepín</span></span>
+                        <span class="h1-line"><span class="red" data-field="line2">del desierto.</span></span>
+                    </h1>
+                    <p class="hero-sub" data-field="sub">Chiltepín fresco y seco de 50,000 a 100,000&nbsp;SHU, cultivado y empacado en el Valle de Saucillo, Chihuahua. Presentaciones de 100&nbsp;g, 1&nbsp;kg y 10&nbsp;kg.</p>
+                    <div class="hero-actions">
+                        <a href="#cotizar" class="btn" data-field="cta">Cotizar chiltepín <span class="arr" aria-hidden="true">→</span></a>
+                        <a href="/chiltepin/" class="btn-line" data-field="link">Ver ficha</a>
+                    </div>
+                </div>
+
+                <div class="hc-cards" role="group" aria-label="Elegir producto">
+                    <button type="button" class="hc-card is-active" data-crop="chiltepin" aria-pressed="true">
+                        <img src="assets/img/hero/chiltepin-card.webp" alt="" width="200" height="166" loading="lazy" decoding="async">
+                        <span>Chiltepín</span>
+                    </button>
+                    <button type="button" class="hc-card" data-crop="jalapeno" aria-pressed="false">
+                        <img src="assets/img/hero/jalapeno-card.webp" alt="" width="200" height="174" loading="lazy" decoding="async">
+                        <span>Jalapeño</span>
+                    </button>
+                    <button type="button" class="hc-card" data-crop="chipotle" aria-pressed="false">
+                        <img src="assets/img/hero/chipotle-card.webp" alt="" width="200" height="187" loading="lazy" decoding="async">
+                        <span>Chipotle</span>
+                    </button>
+                    <button type="button" class="hc-card" data-crop="melon" aria-pressed="false">
+                        <img src="assets/img/hero/melon-card.webp" alt="" width="177" height="200" loading="lazy" decoding="async">
+                        <span>Melón</span>
+                    </button>
+                </div>
+
                 <p class="hero-certline">
-                    <span class="dot">●</span>
-                    <a href="#certificacion">Primus GFS Nº 373629</a>
-                    <a href="#certificacion">Nº 373630</a>
-                    <a href="#certificacion">Nº 373631</a>
+                    <span class="hc-cert-nums"><span class="dot">●</span> Primus GFS Nº
+                        <a href="#certificacion">373629</a> ·
+                        <a href="#certificacion">373630</a> ·
+                        <a href="#certificacion">373631</a></span>
                     <span>SCS Global Services</span>
                 </p>
             </div>
@@ -796,6 +827,8 @@
     </footer>
 
     <script src="assets/cinema.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="assets/hero-crops.js" defer></script>
 
 </body>
 </html>
